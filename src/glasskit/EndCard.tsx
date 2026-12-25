@@ -18,7 +18,7 @@ const centered: CSSProperties = {
   fontFamily: FONT_DISPLAY,
 };
 
-export const EndCard: FC = () => {
+export const EndCard: FC<{ name: string; link: string }> = ({ name, link }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const at = (delay: number, dampingFraction = 1) => Math.max(0, swift(frame, fps, { response: 0.6, dampingFraction }, delay));
@@ -36,7 +36,7 @@ export const EndCard: FC = () => {
   return (
     <AbsoluteFill>
       <Img src={staticFile("glasskit/backdrop.png")} style={{ position: "absolute", width: "100%", height: "100%" }} />
-      <div style={{ ...centered, top: 270, fontSize: 240, fontWeight: 700, letterSpacing: -7, lineHeight: "280px", ...appear(22) }}>GlassKit</div>
+      <div style={{ ...centered, top: 270, fontSize: 240, fontWeight: 700, letterSpacing: -7, lineHeight: "280px", ...appear(22) }}>{name}</div>
       {frame < END_GLASS_FROM ? null : (
         <GlassGroup material="clear" appearance="light" style={{ position: "absolute", inset: 0 }}>
           <GlassSurface
@@ -46,7 +46,7 @@ export const EndCard: FC = () => {
         </GlassGroup>
       )}
       <div style={{ ...centered, top: URL_Y - 40, fontSize: 46, fontWeight: 600, letterSpacing: -0.4, lineHeight: "80px", ...appear(62) }}>
-        github.com/tukuyomil032/GlassKit
+        {link}
       </div>
       <div style={{ ...centered, top: 770, fontSize: 36, fontWeight: 500, lineHeight: "50px", ...appear(76) }}>
         <span style={{ opacity: 0.85 }}>Swift Package · macOS 15+ · MIT</span>

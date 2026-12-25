@@ -9,9 +9,8 @@ import { WIDTH } from "./layout";
 // stretches into the tagline's capsule. Two droplets trail behind and melt in.
 //
 // This glass is the web library @glass-hq/liquid-glass. It is only used for
-// titles and transitions: every GlassKit control in the film is the real one.
+// titles and transitions: every control in the films is the real one.
 
-const NAME = [..."GlassKit"];
 const NAME_Y = 470;
 const TAGLINE_Y = 742;
 const DROP = 340;
@@ -44,7 +43,7 @@ const Drop: FC<{ x: number; y: number; width: number; height: number }> = ({ x, 
     />
   );
 
-export const Intro: FC = () => {
+export const Intro: FC<{ name: string; tagline: string }> = ({ name, tagline }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -76,7 +75,7 @@ export const Intro: FC = () => {
           lineHeight: "380px",
         }}
       >
-        {NAME.map((letter, i) => {
+        {[...name].map((letter, i) => {
           const show = swift(frame, fps, { response: 0.7, dampingFraction: 0.9 }, 4 + i * 2.6);
           const blur = (1 - Math.min(show, 1)) * 24;
           return (
@@ -120,7 +119,7 @@ export const Intro: FC = () => {
           filter: words < 0.99 ? `blur(${(1 - words) * 12}px)` : undefined,
         }}
       >
-        Liquid Glass controls for SwiftUI
+        {tagline}
       </div>
     </AbsoluteFill>
   );
