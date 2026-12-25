@@ -1,5 +1,7 @@
 import type { FC } from "react";
 import { Composition } from "remotion";
+import { Film as GlassKitFilm } from "./glasskit/Film";
+import * as GLASSKIT from "./glasskit/layout";
 import { Promo as MCVectorPromo } from "./mc-vector/Promo";
 import { DURATION_IN_FRAMES, FPS, HEIGHT, WIDTH } from "./mc-vector/timeline";
 import * as SNAPZY from "./snapzy/layout";
@@ -23,6 +25,14 @@ export const RemotionRoot: FC = () => {
         fps={SNAPZY.FPS}
         width={SNAPZY.WIDTH}
         height={SNAPZY.HEIGHT}
+      />
+      <Composition
+        id="GlassKitPromo"
+        component={GlassKitFilm}
+        durationInFrames={GLASSKIT.DURATION_IN_FRAMES}
+        fps={GLASSKIT.FPS}
+        width={GLASSKIT.WIDTH}
+        height={GLASSKIT.HEIGHT}
       />
     </>
   );

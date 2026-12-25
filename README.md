@@ -1,11 +1,12 @@
 # Remotion Playground
 
-Code-built promo videos made with Remotion. Nothing is recorded or imported; every frame is drawn in code, and the music and sound effects are synthesized by scripts.
+Code-built promo videos made with Remotion. The MC-Vector and Snapzy videos are drawn in code in every frame, and their music and sound effects are synthesized by scripts. The GlassKit video films the real controls and is silent.
 
 | Video | Composition | Sources |
 |---|---|---|
 | MC-Vector promo | `MCVectorPromo` | `src/mc-vector/`, `scripts/mc-vector/`, `docs/mc-vector/` |
 | Snapzy demo (fan-made) | `SnapzyPromo` | `src/snapzy/`, `scripts/snapzy/`, `docs/snapzy/` |
+| GlassKit promo | `GlassKitPromo` | `src/glasskit/`, `scripts/glasskit/`, `public/glasskit/` |
 
 Shared pieces live in `src/shared/` (the warp timing that plays a scene at varying speeds) and `scripts/shared/dsp.ts` (filters, reverb, instruments, WAV output, loudness).
 
@@ -39,6 +40,8 @@ The audio scripts need `ffmpeg` at `/opt/homebrew/bin/ffmpeg`.
 - `bun run dev`: open Remotion Studio.
 - `bun run render:mc-vector`: render `out/mc-vector-promo.mp4`.
 - `bun run render:snapzy`: render `out/snapzy-promo.mp4`.
+- `bun run film:glasskit [scene ...]`: film the GlassKit controls again into `public/glasskit/`.
+- `bun run render:glasskit`: render `out/glasskit-promo.mp4`, fitted into 10 MB.
 - `bun run generate:audio:mc-vector` / `generate:audio:snapzy`: synthesize each video's BGM and sound effects.
 - `bun run build`: bundle the project.
 - `bun run lint`: run oxlint and the TypeScript type check.
@@ -68,3 +71,14 @@ Notes:
 
 - Text is set in SF Pro, which must be installed on the machine that renders (it is on macOS). The font is not included in this repository.
 - `public/snapzy/icon.png` is Snapzy's app icon (from Snapzy, BSD-3-Clause, © duongductrong). The app's name and icon belong to its author.
+
+## GlassKit
+
+A 30-second silent promo for [GlassKit](https://github.com/tukuyomil032/GlassKit), Liquid Glass controls for SwiftUI.
+
+- `scripts/glasskit/stage/`: a small Mac app that plays each scene with the real GlassKit controls and films its own window. It needs macOS 26, the screen recording permission, and the GlassKit checkout at `../Swift/GlassKit`.
+- `scripts/glasskit/film.sh`: builds the app, films the scenes and writes `public/glasskit/*.mp4`.
+- `src/glasskit/layout.ts`: where each scene starts. `Film.tsx` puts the scenes, titles and wipes together; `Intro.tsx` and `EndCard.tsx` are the title and the end card.
+- `src/glasskit/GlassFrame.tsx`: makes every frame wait until the web glass is drawn.
+
+The glass in the title, the wipes and the end card is [`@glass-hq/liquid-glass`](https://www.npmjs.com/package/@glass-hq/liquid-glass) (MIT). Every control in the scenes is GlassKit's own.
