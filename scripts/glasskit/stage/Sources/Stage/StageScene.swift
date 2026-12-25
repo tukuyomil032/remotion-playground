@@ -31,6 +31,7 @@ enum StageScene: String, CaseIterable {
 struct StageRoot: View {
     let scene: StageScene
     let clock: StageClock
+    let isStill: Bool
 
     var body: some View {
         TimelineView(.animation) { context in
@@ -44,7 +45,14 @@ struct StageRoot: View {
                 }
             }
             .frame(width: StageScene.size.width, height: StageScene.size.height)
-            .background { Lights(t: scene.filmStart + t) }
+            .background { Lights(t: isStill ? 0 : scene.filmStart + t) }
+            .overlay(alignment: .topLeading) {
+                if isStill {
+                    // The screen sends no frames while nothing changes. This corner
+                    // always does; loop.sh crops it away.
+                    Color(white: Int(t * 120).isMultiple(of: 2) ? 0.4 : 0.6).frame(width: 4, height: 4)
+                }
+            }
             .clipped()
         }
         .environment(\.glassAppearance, GlassAppearance(slowdown: clock.slow, reducesMotion: false))

@@ -78,6 +78,7 @@ A 30-second silent promo for [GlassKit](https://github.com/tukuyomil032/GlassKit
 
 - `scripts/glasskit/stage/`: a small Mac app that plays each scene with the real GlassKit controls and films its own window. It needs macOS 26, the screen recording permission, and the GlassKit checkout at `../Swift/GlassKit`.
 - `scripts/glasskit/film.sh`: builds the app, films the scenes and writes `public/glasskit/*.mp4`.
+- `scripts/glasskit/loop.sh <out.webp>`: films the bar over a still backdrop and makes the short loop for GlassKit's README. It also needs `img2webp` and `uv`.
 - `src/glasskit/layout.ts`: where each scene starts. `Film.tsx` puts the scenes, titles and wipes together; `Intro.tsx` and `EndCard.tsx` are the title and the end card.
 - `src/glasskit/GlassFrame.tsx`: makes every frame wait until the web glass is drawn.
 

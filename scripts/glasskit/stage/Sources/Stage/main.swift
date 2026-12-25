@@ -1,8 +1,9 @@
 import AppKit
 import SwiftUI
 
-// Usage: Stage <scene> [--out file.mov] [--slow 2]
-// Plays one scene once; with --out it films its own window and quits.
+// Usage: Stage <scene> [--out file.mov] [--slow 2] [--still]
+// Plays one scene once; with --out it films its own window and quits. --still
+// keeps the backdrop from moving, for the README loop.
 
 let arguments = CommandLine.arguments
 func option(_ flag: String) -> String? {
@@ -47,7 +48,7 @@ final class Delegate: NSObject, NSApplicationDelegate {
         window.level = .floating
         window.ignoresMouseEvents = true
         window.contentView = NSHostingView(
-            rootView: StageRoot(scene: scene, clock: clock)
+            rootView: StageRoot(scene: scene, clock: clock, isStill: arguments.contains("--still"))
                 .preferredColorScheme(.light))
         window.center()
         window.orderFrontRegardless()
