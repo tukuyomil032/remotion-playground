@@ -1,8 +1,10 @@
 #!/bin/bash
 # Builds the film stage: MC-Vector's Files view, started by FilmStage instead of
-# the app. The commit is fixed: later ones keep the view elsewhere. Everything goes to native/.build/film in the MC-Vector checkout.
-# Needs native/build.sh to have run there once (the Rust library and the app's
-# resources come from it). Remove native/.build/film/worktree with
+# the app. The commit is fixed: later ones keep the view elsewhere. Everything
+# goes to native/.build/film in the MC-Vector checkout.
+# Needs native/build.sh to have run there once (the Rust library comes from it),
+# and the resources of an app from before the view moved to FilesKit; name one
+# with RESOURCES_APP. Remove native/.build/film/worktree with
 # `git worktree remove` when done.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"

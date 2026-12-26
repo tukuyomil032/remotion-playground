@@ -25,8 +25,9 @@ for scene in "$@"; do
     if [ "$frames" -gt "$best" ]; then best="$frames"; mv -f "$raw/take.mov" "$raw/$scene.mov"; fi
   done
   [ "$best" -gt 0 ] || { echo "$scene: no usable take"; exit 1; }
-  # The stage plays at half speed (FilmStage.slow).
-  ffmpeg -v error -y -i "$raw/$scene.mov" -vf "setpts=PTS/2,fps=60,scale=2304:-2:flags=lanczos,setsar=1" \
+  # The stage plays at half speed (FilmStage.slow). A window at rest sends no
+  # pictures, so the last one is held for the film to run past it.
+  ffmpeg -v error -y -i "$raw/$scene.mov" -vf "setpts=PTS/2,fps=60,tpad=stop_mode=clone:stop_duration=3,scale=2304:-2:flags=lanczos,setsar=1" \
     -c:v libx264 -crf 12 -preset medium -pix_fmt yuv420p \
     -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart -an "$out/$scene.mp4"
 done

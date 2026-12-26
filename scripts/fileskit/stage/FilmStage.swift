@@ -111,7 +111,7 @@ final class FilmDelegate: NSObject, NSApplicationDelegate {
 
         let time = FilmTime()
         let backdrop = window(stage, [.borderless], level: base)
-        backdrop.contentView = NSHostingView(rootView: Lights(time: time, start: scene.filmStart))
+        backdrop.contentView = NSHostingView(rootView: Paper())
 
         let frame = FilmStage.windowFrame
         let window = window(
@@ -178,7 +178,6 @@ final class FilmDelegate: NSObject, NSApplicationDelegate {
         try await Task.sleep(for: .seconds(scene.duration * FilmStage.slow + 0.1))
         play.cancel()
         let missing = hand.missing.isEmpty ? "" : " MISSING: \(hand.missing)"
-        print("backdrop drawn \(time.draws) times")
         guard let recorder else { return "played\(missing)" }
         return try await recorder.finish(seconds: scene.duration * FilmStage.slow) + missing
     }
@@ -187,7 +186,7 @@ final class FilmDelegate: NSObject, NSApplicationDelegate {
         let window = FilmWindow(contentRect: frame, styleMask: style, backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
         window.level = NSWindow.Level(rawValue: level)
-        window.appearance = NSAppearance(named: .aqua)
+        window.appearance = NSAppearance(named: .darkAqua)
         window.setFrame(frame, display: false)
         window.collectionBehavior = [.stationary, .ignoresCycle]
         windows.append(window)
@@ -207,46 +206,22 @@ final class FilmTime {
         startDate = Date()
     }
 
-    /// How often the backdrop was drawn: tells a slow stage from a slow recorder.
-    @ObservationIgnored private(set) var draws = 0
-    func tick(at date: Date) -> Double {
-        if startDate != nil { draws += 1 }
-        return seconds(at: date)
-    }
-
     func seconds(at date: Date = .now) -> Double { startDate.map { max(0, date.timeIntervalSince($0) / FilmStage.slow) } ?? 0 }
 }
 
-/// Slowly moving saturated colors, the same as in the GlassKit film.
-struct Lights: View {
-    let time: FilmTime
-    let start: Double
-
+/// A sheet of warm paper in daylight. Still, so the window has all the drawing
+/// time; src/fileskit/Paper.tsx draws the same sheet for the title and the end.
+struct Paper: View {
     var body: some View {
-        TimelineView(.animation) { context in
-            let t = start + time.tick(at: context.date)
-            let a = Float(0.07 * sin(t * 0.7))
-            let b = Float(0.07 * cos(t * 0.55))
-            MeshGradient(
-                width: 3, height: 3,
-                points: [
-                    [0, 0], [0.5 + a, 0], [1, 0],
-                    [0, 0.5 + b], [0.5 - b, 0.5 + a], [1, 0.5 - a],
-                    [0, 1], [0.5 - a, 1], [1, 1],
-                ],
-                colors: [
-                    Color(red: 0.05, green: 0.16, blue: 0.62), Color(red: 0.2, green: 0.2, blue: 0.95),
-                    Color(red: 0.42, green: 0.14, blue: 0.86),
-                    Color(red: 0.02, green: 0.42, blue: 0.86), Color(red: 0.36, green: 0.16, blue: 0.88),
-                    Color(red: 0.86, green: 0.16, blue: 0.62),
-                    Color(red: 0.0, green: 0.56, blue: 0.72), Color(red: 0.62, green: 0.14, blue: 0.76),
-                    Color(red: 0.98, green: 0.4, blue: 0.32),
-                ])
-                // Soft enough to draw small and enlarge, which leaves the time to the window.
-                .frame(width: FilmStage.size.width / 6, height: FilmStage.size.height / 6)
-                .drawingGroup()
-                .scaleEffect(6)
+        ZStack {
+            Color(red: 0.905, green: 0.893, blue: 0.868)
+            LinearGradient(
+                stops: [
+                    .init(color: .white.opacity(0.75), location: 0),
+                    .init(color: .white.opacity(0.1), location: 0.5),
+                    .init(color: Color(red: 0.5, green: 0.46, blue: 0.4).opacity(0.28), location: 1),
+                ], startPoint: .topLeading, endPoint: .bottomTrailing)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .ignoresSafeArea()
     }
 }

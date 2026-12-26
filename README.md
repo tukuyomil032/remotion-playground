@@ -89,10 +89,10 @@ The glass in the title, the wipes and the end card is [`@glass-hq/liquid-glass`]
 
 ## FilesKit
 
-A 34-second silent promo for FilesKit, a file browser for SwiftUI, in the style of the GlassKit film. The scenes show the real Files view of MC-Vector, which FilesKit is made from, on a folder of drawn sample files.
+A 34-second silent promo for FilesKit, a file browser for SwiftUI, on sheets of paper that slide over each other. The scenes show the real Files view of MC-Vector, which FilesKit is made from, on a folder of drawn sample files.
 
-- `scripts/fileskit/build.sh`: checks out MC-Vector at a fixed commit into its `native/.build/film/worktree`, adds the files in `stage/` and builds the stage app. It needs MC-Vector at `../JS/App/MC-Vector` (or `MC_VECTOR`), built once with `native/build.sh`. Remove the checkout with `git worktree remove` when done.
+- `scripts/fileskit/build.sh`: checks out MC-Vector at a fixed commit into its `native/.build/film/worktree`, adds the files in `stage/` and builds the stage app. It needs MC-Vector at `../JS/App/MC-Vector` (or `MC_VECTOR`), built once with `native/build.sh`, and an app from before the view moved to FilesKit for its icons and texts (`RESOURCES_APP`). Remove the checkout with `git worktree remove` when done.
 - `scripts/fileskit/stage/`: plays each scene and films its own window, behind the windows in use and without taking the focus. Buttons are pressed by mouse events sent inside the app; menus, table rows, typing and toolbar drags are shown by the pointer while the code makes the change.
 - `scripts/fileskit/film.sh`: films every scene `TAKES` times (3) at half speed, keeps the smoothest take and writes `public/fileskit/*.mp4`.
 - `scripts/fileskit/demo.py`: draws the pictures and writes the sample files.
-- `src/fileskit/`: where each scene starts, and the titles. Everything else is shared with the GlassKit film.
+- `src/fileskit/`: where each scene starts, the titles, the opening, the paper and the ending. The opening uses three of the drawn pictures, copied to `public/fileskit/photos/`.

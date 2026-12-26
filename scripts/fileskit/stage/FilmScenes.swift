@@ -5,8 +5,6 @@ import SwiftUI
 @MainActor
 struct FilmScene {
     let duration: Double
-    /// Second of the film the scene starts at, so the backdrop moves on from one scene to the next.
-    let filmStart: Double
     let pointerStart: CGPoint
     var rehearsesToolbar = false
     let prepare: @MainActor (FilesModel) async -> Void
@@ -18,7 +16,7 @@ struct FilmScene {
 
     /// Drag the lens across the four views, then step through the photos.
     private static let views = FilmScene(
-        duration: 8.8, filmStart: 0, pointerStart: CGPoint(x: 700, y: 560),
+        duration: 8.8, pointerStart: CGPoint(x: 700, y: 560),
         prepare: { model in
             model.navigate(to: ["Photos"], recordHistory: false)
             // Loads the large pictures once, so the film never shows their placeholders.
@@ -52,7 +50,7 @@ struct FilmScene {
 
     /// Group by kind, then type in the search field.
     private static let find = FilmScene(
-        duration: 5.8, filmStart: 8.1, pointerStart: CGPoint(x: 620, y: 600),
+        duration: 5.8, pointerStart: CGPoint(x: 620, y: 600),
         prepare: { model in
             model.viewMode = .icons
             model.iconSize = 64
@@ -73,7 +71,7 @@ struct FilmScene {
 
     /// Zip a folder, put the archive in the Trash, and take that back.
     private static let work = FilmScene(
-        duration: 8.0, filmStart: 13.2, pointerStart: CGPoint(x: 760, y: 640),
+        duration: 8.0, pointerStart: CGPoint(x: 760, y: 640),
         prepare: { model in
             model.viewMode = .list
             ToolbarLayout.files.drop(GlassBarHover(dragged: "undo", target: "trash", placement: .after))
@@ -91,7 +89,7 @@ struct FilmScene {
 
     /// Customize Toolbar…: two more buttons join the bar.
     private static let toolbar = FilmScene(
-        duration: 6.4, filmStart: 21.1, pointerStart: CGPoint(x: 1040, y: 560), rehearsesToolbar: true,
+        duration: 6.4, pointerStart: CGPoint(x: 1040, y: 560), rehearsesToolbar: true,
         prepare: { model in
             model.viewMode = .icons
             model.iconSize = 64
